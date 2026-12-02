@@ -20,7 +20,7 @@ import (
 )
 
 const sheetID = "1YSMO-AS_A_N8Zvn6dscxgJVwJZtICTLy3unhdXmQ4_g"
-const sheetName = "Spring 2026"
+const sheetName = "Autumn 2026"
 
 type Workshop struct {
 	Date                            time.Time
