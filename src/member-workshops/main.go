@@ -37,7 +37,7 @@ func readWorkshops(f *excelize.File) ([]Workshop, error) {
 		if i == 0 || len(row) < 4 || strings.TrimSpace(row[3]) == "" {
 			continue
 		}
-		cell := strings.TrimSpace(row[2])
+		cell := strings.TrimSpace(row[0])
 		if cell == "" {
 			continue
 		}
@@ -66,8 +66,8 @@ func readWorkshops(f *excelize.File) ([]Workshop, error) {
 		if len(row) > 4 {
 			w.Facilitator = strings.TrimSpace(row[4])
 		}
-		if len(row) > 7 {
-			w.Room = strings.TrimSpace(row[7])
+		if len(row) > 6 {
+			w.Room = strings.TrimSpace(row[6])
 		}
 		if w.Facilitator == "" || w.Room == "" {
 			log.Printf("Skipping incomplete workshop on row %d", i+1)

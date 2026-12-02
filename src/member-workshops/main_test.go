@@ -10,10 +10,11 @@ func TestReadWorkshops(t *testing.T) {
 	defer f.Close()
 	f.SetSheetName("Sheet1", sheetName)
 	rows := [][]interface{}{
-		{"To website", "To Peter", "Date", "Theme", "Facilitator", "Time", "", "Room"},
-		{false, false, "2.4", "Later", "Miklós", "ignored", "", "Klubbscenen"},
-		{false, false, 46023, "Earlier", "Anne", "", "", "Room"},
-		{true, true, "", "", "", "", "", ""},
+		{"Date", "To website", "To Peter", "Theme", "Facilitator", "Time", "Room"},
+		{"2.4", false, false, "Later", "Miklós", "ignored", "Klubbscenen"},
+		{46023, false, false, "Earlier", "Anne", "", "Room"},
+		{"", true, true, "Undated note", "Anne", "", "Room"},
+		{"3.4", true, true, "Incomplete", "Anne"},
 	}
 	for i, row := range rows {
 		cell, _ := excelize.CoordinatesToCellName(1, i+1)
@@ -31,7 +32,7 @@ func TestReadWorkshops(t *testing.T) {
 	if workshops[1].Date.Format("2006-01-02") != "2026-04-02" {
 		t.Fatal(workshops[1].Date)
 	}
-	f.SetCellValue(sheetName, "C2", "bad date")
+	f.SetCellValue(sheetName, "A2", "bad date")
 	if _, err := readWorkshops(f); err == nil {
 		t.Fatal("invalid dates should fail")
 	}
