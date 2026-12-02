@@ -34,6 +34,7 @@ jobs:
           go-version-file: src/show-program/go.mod
           cache-dependency-path: |
             src/show-program/go.sum
+            src/member-workshops/go.sum
             src/open-workshops/go.sum
             src/html-to-png/go.sum
 
@@ -64,10 +65,17 @@ jobs:
           python3 -m json.tool ../open-workshops/output/banners.json > /dev/null
           find ../open-workshops/output -name '*-fb.jpg' -print -quit | grep -q .
 
+      - name: Generate member workshop site
+        run: |
+          cd "${{ github.workspace }}/src/member-workshops"
+          go run .
+
       - name: Assemble Pages site
         run: |
           cd "${{ github.workspace }}"
           mkdir -p _site/open-workshops/output
+          mkdir -p _site/member-workshops
+          cp -R src/member-workshops/output/*.jpg src/member-workshops/output/index.html _site/member-workshops/
           cp -R src/show-program/output/screenshots/. _site/
           cp -R src/open-workshops/output/. _site/open-workshops/output/
           cp src/open-workshops/output/banners.json _site/workshop-banners.json

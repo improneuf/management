@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Member workshops</title>
+<style>body{font:18px system-ui;background:#111827;color:#f3f4f6;margin:32px auto;padding:0 24px;max-width:1000px}a{color:#93c5fd}article{border-bottom:1px solid #374151;padding:24px 0}img{width:100%;height:auto}h2{margin:0}p{color:#d1d5db}</style></head>
+<body><a href="../">Shows</a><h1>Member workshops</h1>
+{{range .}}<article><h2>{{.Date.Format "2006-01-02"}} — {{.Title}}</h2><p>{{.Facilitator}} · {{.Room}}</p><a href="{{.Image}}"><img src="{{.Image}}" alt="{{.Title}} — with {{.Facilitator}} — {{.Room}}"></a><p><a href="{{.Image}}" download>Download Facebook banner</a></p></article>{{end}}
+</body></html>
